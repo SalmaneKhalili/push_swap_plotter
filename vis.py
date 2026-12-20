@@ -15,7 +15,7 @@ def run_push_swap(binary, n, strategy, trials=3):
         random.shuffle(perm)
         cmd = [binary, strategy, "--bench"] + [str(x) for x in perm]
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
-        match = re.search(r"total_ops:\s*(\d+)", result.stderr)
+        match = re.search(r"total ops:\s*(\d+)", result.stderr)
         ops_list.append(int(match.group(1)) if match else 0)
     return sum(ops_list) / len(ops_list)
 
